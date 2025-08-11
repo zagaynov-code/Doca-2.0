@@ -1,0 +1,214 @@
+.app-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background-color: #FAF6EF;
+    padding: 0;
+    gap: 0;
+    box-sizing: border-box;
+}
+
+.app-wrapper:not(.sidebar-expanded) {
+    gap: 0;
+}
+
+.editor-container {
+    display: flex;
+    flex-grow: 1;
+    gap: 0;
+    position: relative;
+    height: 100%;
+    background-color: transparent;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.editor-container.comment-sidebar-collapsed {
+    gap: 0;
+}
+
+.main-panel-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex-grow: 1;
+    min-width: 0;
+    background: paint(smooth-corners);
+    --corner-radius: 0px;
+    --painter-background-color: #FFFFFF;
+    --painter-border-color: transparent;
+    --painter-border-width: 0px;
+    --corner-smoothing-factor: 0.3;
+    filter: none;
+}
+
+.editor-container.comment-sidebar-collapsed #comment-sidebar {
+    width: 0;
+    padding: 0;
+    border-left: none;
+    overflow: hidden;
+}
+
+.top-panel {
+    height: 48px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: transparent;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    flex-shrink: 0;
+    border-bottom: none;
+    z-index: 2;
+}
+
+.top-panel-spacer {
+    flex-grow: 1;
+}
+
+.top-panel-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.top-panel-action-button {
+    border: none;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: paint(smooth-corners);
+    --painter-background-color: transparent;
+    --corner-radius: 8px;
+    --corner-smoothing-factor: 0.3;
+    --painter-border-color: transparent;
+    --painter-border-width: 0px;
+    transition: background-color 0.2s ease;
+}
+
+.top-panel-action-button:hover {
+    --painter-background-color: rgba(230, 230, 230, 0.5);
+}
+
+.top-panel-action-button.active {
+    --painter-background-color: rgba(230, 230, 230, 0.5);
+}
+
+.top-panel-action-button img {
+    width: 20px;
+    height: 20px;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    flex-grow: 1;
+    border-radius: 0px;
+}
+
+#comment-sidebar {
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: width 0.3s ease, padding 0.3s ease;
+    border-left: 1px solid rgba(230, 230, 230, 0.3);
+    padding: 8px;
+    width: var(--dynamic-comment-panel-width, 250px);
+    background-color: #FAF6EF;
+    flex-shrink: 0;
+}
+
+.document-title-bar {
+    display: flex;
+    align-items: center;
+    padding: 45px var(--content-inner-padding, 100px) 15px var(--content-inner-padding, 100px);
+    border-bottom: none;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    max-width: var(--content-max-width, 900px);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.editable-title {
+    min-height: 20px;
+    border-radius: 4px;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--primary-text-color);
+    line-height: 1.4;
+    padding: 2px 0;
+    outline: none;
+    width: 100%;
+    cursor: text;
+    border: 0px solid transparent;
+    transition: border-color 0.2s ease;
+    position: relative;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-bottom: -0.025em;
+    font-family: inherit;
+}
+
+.editable-title:focus,
+.editable-title:focus-visible {
+    outline: none;
+}
+
+.editable-title[contenteditable="true"]:empty::before {
+    content: attr(placeholder);
+    color: var(--placeholder-color);
+    cursor: text;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    padding-top: inherit;
+    padding-bottom: inherit;
+    line-height: inherit;
+    pointer-events: none;
+    display: block;
+    user-select: none;
+}
+
+.editable-title[contenteditable="true"][data-placeholder-active="true"]::before {
+    content: attr(placeholder);
+}
+
+.editable-title[contenteditable="true"]:not(:empty)::before {
+    display: none;
+}
+
+.editor-area {
+    flex-grow: 1;
+    padding-top: 0;
+    padding-bottom: 150px;
+    padding-left: var(--content-inner-padding, 100px);
+    padding-right: var(--content-inner-padding, 100px);
+    outline: none;
+    max-width: var(--content-max-width, 900px);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.editor-placeholder {
+    color: var(--placeholder-color);
+    font-style: italic;
+    padding: 20px 0;
+}

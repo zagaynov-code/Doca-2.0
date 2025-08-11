@@ -1,0 +1,81 @@
+.document-title-bar {
+    display: flex;
+    align-items: center;
+    padding: 15px var(--content-inner-padding, 100px);
+    border-bottom: none;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    max-width: var(--content-max-width, 900px);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.editable-title {
+    min-height: 20px;
+    border-radius: 4px;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--primary-text-color);
+    line-height: 1.4;
+    padding: 2px 0;
+    outline: none;
+    width: 100%;
+    cursor: text;
+    border: 0px solid transparent;
+    transition: border-color 0.2s ease;
+    position: relative;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-bottom: -0.025em;
+    font-family: inherit;
+}
+
+.editable-title:focus, .editable-title:focus-visible {
+    outline: none;
+}
+
+.editable-title[contenteditable="true"]:empty::before {
+    content: attr(placeholder);
+    color: var(--placeholder-color);
+    cursor: text;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    padding-top: inherit;
+    padding-bottom: inherit;
+    line-height: inherit;
+    pointer-events: none;
+    display: block;
+    user-select: none;
+}
+
+.editable-title[contenteditable="true"][data-placeholder-active="true"]::before {
+    content: attr(placeholder);
+}
+
+.editable-title[contenteditable="true"]:not(:empty)::before {
+    display: none;
+}
+
+.editor-area {
+    flex-grow: 1;
+    padding-top: 0;
+    padding-bottom: 150px;
+    padding-left: var(--content-inner-padding, 100px);
+    padding-right: var(--content-inner-padding, 100px);
+    outline: none;
+    max-width: var(--content-max-width, 900px);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.editor-placeholder {
+    color: var(--placeholder-color);
+    font-style: italic;
+    padding: 20px 0;
+}

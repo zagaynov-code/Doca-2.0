@@ -1,0 +1,102 @@
+.handle-menu {
+    position: absolute;
+    z-index: 1050;
+    padding: 8px;
+    display: none;
+    font-size: 14px;
+    user-select: none;
+    filter: drop-shadow(0 4px 12px var(--menu-shadow-color));
+    background: paint(smooth-corners);
+    --corner-radius: 24px;
+    --painter-background-color: var(--menu-bg-color, #ffffff);
+    --painter-border-color: #e6e6e6;
+    --painter-border-width: 1px;
+    --corner-smoothing-factor: 0.6;
+}
+
+.handle-menu:focus,
+.handle-menu:focus-visible {
+    outline: none;
+}
+
+.handle-menu.submenu {
+    padding: 8px 8px;
+    min-width: 300px;
+    max-height: 251px;
+    overflow-y: auto;
+    z-index: 1051;
+}
+.handle-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    margin: 2px 0;
+    position: relative;
+    background: paint(smooth-corners);
+    --corner-radius: 16px;
+    --painter-background-color: transparent;
+    --painter-border-color: transparent;
+    --painter-border-width: 0px;
+    --corner-smoothing-factor: 0.6;
+}
+.handle-menu-item:not([data-action="delete"]):hover,
+.handle-menu-item:not([data-action="delete"]).selected {
+    --painter-background-color: rgba(230, 230, 230, 0.5);
+}
+
+.handle-menu-item[data-action="delete"]:hover,
+.handle-menu-item[data-action="delete"].selected {
+    --painter-background-color: rgba(237, 63, 63, 0.1);
+}
+
+.handle-menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: var(--secondary-text-color);
+}
+.handle-menu-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    vertical-align: middle;
+    filter: grayscale(30%);
+    transition: filter 0.2s ease-in-out;
+}
+
+.handle-menu-item:not([data-action="delete"]):hover .handle-menu-icon img,
+.handle-menu-item:not([data-action="delete"]).selected .handle-menu-icon img {
+    filter: none;
+}
+
+.handle-menu-item[data-action="delete"]:hover .handle-menu-icon img,
+.handle-menu-item[data-action="delete"].selected .handle-menu-icon img {
+    filter: invert(38%) sepia(58%) saturate(2311%) hue-rotate(336deg) brightness(96%) contrast(90%);
+}
+
+.handle-menu-label {
+    flex-grow: 1;
+    margin-right: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--primary-text-color);
+}
+
+.handle-menu-item[data-action="delete"]:hover .handle-menu-label,
+.handle-menu-item[data-action="delete"].selected .handle-menu-label {
+    color: #ED3F3F;
+}
+
+.handle-menu-arrow {
+    margin-left: auto;
+    color: var(--placeholder-color);
+    font-size: 0.8em;
+    line-height: 1;
+}

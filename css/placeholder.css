@@ -1,0 +1,116 @@
+.block-content.is-empty::before,
+.toggle-title.is-empty::before {
+    position: absolute;
+    top: var(--base-content-padding-top);
+    left: var(--base-content-padding-left);
+    color: var(--placeholder-color);
+    pointer-events: none;
+    user-select: none;
+    display: block;
+    content: 'Введите текст или нажмите «/», чтобы выбрать блок';
+    line-height: 1.5;
+    font-size: inherit;
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90%;
+    z-index: 2;
+}
+
+.editor-area .editor-block[data-block-type="p"] > .block-content.is-empty::before,
+.editor-area .editor-block:not([data-block-type]) > .block-content.is-empty::before {
+    left: 4px;
+}
+
+.editor-area .editor-block[data-block-type="li"] > .block-content.is-empty::before {
+    content: 'Пункт списка';
+    left: calc(var(--prefix-text-indent) - 4px);
+}
+
+.editor-area .editor-block[data-block-type="todo"] > .block-content.is-empty::before {
+    content: 'Задача';
+    left: calc(var(--prefix-text-indent) - 4px);
+}
+
+.editor-area .editor-block[data-block-type="toggle"] .toggle-title.is-empty::before {
+    content: 'Заголовок выпадающего списка';
+    left: calc(var(--prefix-text-indent) + 2px);
+    top: var(--base-content-padding-top);
+}
+
+.editor-area .editor-block[data-block-type="quote"] > .block-content.is-empty::before,
+.editor-area .editor-block[data-in-quote="true"] > .block-content.is-empty::before {
+    content: 'Цитата';
+    left: var(--quote-text-padding-left-effective);
+}
+
+.editor-area .editor-block[data-block-type^="h"] > .block-content.is-empty::before {
+    content: 'Заголовок';
+    left: var(--base-content-padding-left);
+}
+
+.editor-area .toggle-children-wrapper > .editor-block[data-block-type="p"] > .block-content.is-empty::before {
+    content: 'Введите текст или нажмите «/», чтобы выбрать блок';
+    left: 2px;
+}
+
+.editor-area .toggle-children-wrapper > .editor-block[data-block-type^="h"] > .block-content.is-empty::before {
+    content: 'Заголовок';
+    left: 2px;
+}
+
+.editor-area .toggle-children-wrapper > .editor-block[data-block-type="li"] > .block-content.is-empty::before {
+    content: 'Пункт списка';
+    left: calc(var(--prefix-text-indent) - 4px);
+}
+
+.editor-area .toggle-children-wrapper > .editor-block[data-block-type="todo"] > .block-content.is-empty::before {
+    content: 'Задача';
+    left: calc(var(--prefix-text-indent) - 4px);
+}
+
+.editor-area .toggle-children-wrapper > .editor-block[data-block-type="quote"] > .block-content.is-empty::before,
+.editor-area .toggle-children-wrapper > .editor-block[data-in-quote="true"] > .block-content.is-empty::before {
+    content: 'Цитата';
+    left: var(--quote-text-padding-left-effective);
+}
+
+.block-content.is-slash-placeholder {
+    color: var(--placeholder-color);
+    font-style: normal;
+    background-color: var(--selection-bg-color);
+    padding: 0 2px;
+    border-radius: 3px;
+    display: inline;
+    user-select: none;
+    cursor: default;
+}
+
+.block-content.is-slash-placeholder::before {
+    display: none !important;
+}
+
+.editable-title[contenteditable="true"]:empty::before {
+    content: attr(placeholder);
+    color: var(--placeholder-color);
+    cursor: text;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    padding-top: inherit;
+    padding-bottom: inherit;
+    line-height: inherit;
+    pointer-events: none;
+    display: block;
+    user-select: none;
+}
+
+.editable-title[contenteditable="true"][data-placeholder-active="true"]::before {
+    content: attr(placeholder);
+}
+
+.editable-title[contenteditable="true"]:not(:empty)::before {
+    display: none;
+}

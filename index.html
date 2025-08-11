@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doca</title>
+    
+    <script>
+        if ('paintWorklet' in CSS) {
+            CSS.paintWorklet.addModule('js/smooth-corners-painter.js');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/editor-content.css">
+    <link rel="stylesheet" href="css/blocks.css">
+    <link rel="stylesheet" href="css/placeholder.css">
+
+    <link rel="stylesheet" href="css/block-types/headings.css">
+    <link rel="stylesheet" href="css/block-types/lists.css">
+    <link rel="stylesheet" href="css/block-types/quote.css">
+    <link rel="stylesheet" href="css/block-types/callout.css">
+    <link rel="stylesheet" href="css/block-types/image.css">
+    <link rel="stylesheet" href="css/block-types/toggle.css">
+
+    <link rel="stylesheet" href="css/ui-elements.css">
+    <link rel="stylesheet" href="css/text-context-menu.css">
+    <link rel="stylesheet" href="css/slash-menu.css">
+    <link rel="stylesheet" href="css/handle-menu.css">
+    <link rel="stylesheet" href="css/link-edit-menu.css">
+    <link rel="stylesheet" href="css/link-menu.css">
+    <link rel="stylesheet" href="css/link-hover-menu.css">
+    <link rel="stylesheet" href="css/comments.css">
+    <link rel="stylesheet" href="css/suggestions.css">
+    <link rel="stylesheet" href="css/trash-menu.css">
+    <link rel="stylesheet" href="css/inbox-menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper sidebar-expanded">
+        <aside class="sidebar left-sidebar" id="left-sidebar">
+            <div class="sidebar-header">
+                <div class="profile-section" id="profile-section">
+                    <div class="profile-info-wrapper">
+                        <div class="sidebar-icon icon-user"></div>
+                        <div class="profile-details">
+                            <span class="profile-name">Данил Загайнов</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="sidebar-toggle-button" id="sidebar-close-button">
+                     <div class="sidebar-icon icon-sidebar-left"></div>
+                </button>
+            </div>
+            <div class="sidebar-content-wrapper">
+                <div class="sidebar-nav">
+                    <button class="sidebar-nav-button" id="search-button">
+                        <div class="sidebar-icon icon-search"></div>
+                        <span>Поиск</span>
+                    </button>
+                    <button class="sidebar-nav-button" id="inbox-button">
+                        <div class="sidebar-icon icon-inbox"></div>
+                        <span>Входящие</span>
+                    </button>
+                </div>
+                <div class="sidebar-content">
+                    <div class="sidebar-section-header">
+                        <span class="sidebar-section-title">Страницы</span>
+                        <button class="icon-button add-new-doc-button" id="add-new-doc-btn">
+                            <div class="sidebar-icon icon-add"></div>
+                        </button>
+                    </div>
+                    <ul class="document-list" id="document-list">
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <button class="sidebar-footer-button" id="trash-button">
+                        <div class="sidebar-icon icon-delete"></div>
+                    </button>
+                    <button class="sidebar-footer-button" id="help-button">
+                        <div class="sidebar-icon icon-help"></div>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="editor-container comment-sidebar-collapsed">
+            <div class="main-panel-wrapper">
+                <div class="top-panel">
+                    <button class="sidebar-toggle-button" id="sidebar-open-button">
+                        <div class="sidebar-icon icon-sidebar-right"></div>
+                    </button>
+                    <div class="top-panel-spacer"></div>
+                    <div class="top-panel-actions">
+                        <button class="top-panel-action-button" id="comments-button">
+                            <img src="Icons/Comment.svg" alt="Комментарии">
+                        </button>
+                        <button class="top-panel-action-button" id="share-button">
+                            <img src="Icons/share.svg" alt="Поделиться">
+                        </button>
+                        <button class="top-panel-action-button" id="more-actions-button">
+                            <img src="Icons/Menu.svg" alt="Еще">
+                        </button>
+                    </div>
+                </div>
+                <main class="main-content">
+                    <div class="document-title-bar">
+                         <div class="editable-title"
+                              id="current-doc-title"
+                              contenteditable="true"
+                              placeholder="Введите заголовок документа..."
+                              spellcheck="false">
+                              </div>
+                    </div>
+                    <div class="editor-area" id="editor-area">
+                    </div>
+                    <div id="floating-comments-container"></div>
+                    <div id="floating-suggestions-container"></div>
+                </main>
+            </div>
+            <aside id="comment-sidebar"></aside>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

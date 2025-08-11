@@ -1,0 +1,80 @@
+.slash-menu {
+    position: absolute;
+    z-index: 100;
+    min-width: 300px;
+    max-height: 251px;
+    overflow-y: auto;
+    display: none;
+    font-size: 14px;
+    padding: 8px;
+    filter: drop-shadow(0 4px 12px var(--menu-shadow-color));
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+    background: paint(smooth-corners);
+    --corner-radius: 24px;
+    --painter-background-color: var(--menu-bg-color, #ffffff);
+    --painter-border-color: #e6e6e6;
+    --painter-border-width: 1px;
+    --corner-smoothing-factor: 0.6;
+}
+.slash-menu::-webkit-scrollbar {
+    width: 6px;
+}
+.slash-menu::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px;
+}
+.slash-menu::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 10px;
+    border: 1px solid var(--menu-bg-color);
+}
+.slash-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    margin: 2px 0;
+    background: paint(smooth-corners);
+    --corner-radius: 16px;
+    --painter-background-color: transparent;
+    --painter-border-color: transparent;
+    --painter-border-width: 0px;
+    --corner-smoothing-factor: 0.6;
+}
+.slash-menu-item:hover,
+.slash-menu-item.selected {
+    --painter-background-color: rgba(230, 230, 230, 0.5);
+}
+.slash-menu-item.selected {
+    color: var(--primary-text-color);
+}
+.slash-menu-icon {
+    width: 24px;
+    height: 20px;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.slash-menu-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    vertical-align: middle;
+}
+.slash-menu-label {
+    flex-grow: 1;
+    margin-right: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.slash-menu-hint {
+    color: var(--placeholder-color);
+    font-size: 0.9em;
+    flex-shrink: 0;
+}

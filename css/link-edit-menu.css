@@ -1,0 +1,98 @@
+.link-edit-menu {
+    position: absolute;
+    z-index: 1085;
+    padding: 8px;
+    width: 300px;
+    display: none;
+    color: var(--primary-text-color);
+    user-select: none;
+    font-family: inherit;
+    box-sizing: border-box;
+    background: paint(smooth-corners);
+    --corner-radius: 24px;
+    --painter-background-color: var(--menu-bg-color, #ffffff);
+    --painter-border-color: #E6E6E6;
+    --painter-border-width: 1px;
+    --corner-smoothing-factor: 0.6;
+    filter: drop-shadow(0 4px 12px var(--menu-shadow-color, rgba(0, 0, 0, 0.12)));
+}
+
+.link-edit-section {
+    margin-bottom: 8px;
+}
+
+.link-edit-section:last-of-type {
+    margin-bottom: 0;
+}
+
+.link-edit-input {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    color: var(--primary-text-color);
+    border: none;
+    background: paint(smooth-corners);
+    --corner-radius: 16px;
+    --painter-background-color: var(--menu-bg-color, #ffffff);
+    --painter-border-color: #E6E6E6;
+    --painter-border-width: 1px;
+    --corner-smoothing-factor: 0.6;
+}
+
+.link-edit-input.focused {
+    --painter-border-color: #2291FF;
+    --painter-border-width: 2px;
+}
+
+.link-edit-input::placeholder {
+    color: var(--placeholder-color);
+}
+
+.link-edit-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.link-edit-button {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    border: none;
+    background: paint(smooth-corners);
+    --corner-radius: 16px;
+    --corner-smoothing-factor: 0.6;
+}
+
+.link-edit-button.remove {
+    color: #ADADAD;
+    --painter-background-color: var(--menu-bg-color, #ffffff);
+    --painter-border-color: #E6E6E6;
+    --painter-border-width: 1px;
+}
+
+.link-edit-button.remove:hover {
+    color: #ED3F3F;
+    --painter-border-color: #ED3F3F;
+}
+
+.link-edit-button.apply {
+    color: #ffffff;
+    --painter-background-color: #2291FF;
+    --painter-border-color: #2291FF;
+    --painter-border-width: 1px;
+}
+
+.link-edit-button.apply:disabled {
+    cursor: not-allowed;
+    --painter-background-color: rgba(34, 145, 255, 0.5);
+    --painter-border-color: rgba(34, 145, 255, 0.5);
+}

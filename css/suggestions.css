@@ -1,0 +1,459 @@
+.suggestion-deleted {
+    text-decoration: line-through;
+    color: #d9534f;
+    background-color: rgba(217, 83, 79, 0.08);
+}
+
+.suggestion-added {
+    background-color: rgba(92, 184, 92, 0.1);
+    color: #5cb85c;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(92, 184, 92, 0.3);
+}
+
+.suggestion-added b,
+.suggestion-added strong {
+    font-weight: bold;
+    color: inherit;
+}
+
+.suggestion-added i,
+.suggestion-added em {
+    font-style: italic;
+    color: inherit;
+}
+
+.suggestion-added u {
+    text-decoration: underline;
+    text-decoration-color: rgba(92, 184, 92, 0.5);
+    border-bottom: none;
+    color: inherit;
+}
+
+.suggestion-added s,
+.suggestion-added strike,
+.suggestion-added del {
+    text-decoration: line-through;
+    color: inherit;
+}
+
+.suggestion-added .inline-code {
+    background-color: rgba(208, 105, 92, 0.1);
+    color: var(--inline-code-text-color, #D0695C);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.suggestion-indicator {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    height: 32px;
+    padding: 0 4px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-indicator:hover {
+    background: paint(smooth-corners);
+    --painter-background-color: var(--hover-bg-color);
+    --corner-radius: 8px;
+    --corner-smoothing-factor: 0.3;
+}
+
+.suggestion-indicator img {
+    width: 20px;
+    height: 20px;
+    opacity: 0.6;
+}
+
+.suggestion-indicator .count {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--secondary-text-color);
+    line-height: 1;
+}
+
+.editor-container:not(.comment-sidebar-collapsed) .suggestion-indicator {
+    display: none;
+}
+
+.comment-indicator + .suggestion-indicator {
+    left: calc(100% + 8px + 32px + 8px);
+}
+
+.suggestion-threads-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: var(--comment-panels-wrapper-padding-top, 60px) var(--comment-panels-wrapper-extra-horizontal-padding, 0px) 20px var(--comment-panels-wrapper-extra-horizontal-padding, 0px);
+}
+
+#floating-suggestions-container .suggestion-thread-wrapper {
+    z-index: 100;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.10));
+    position: absolute;
+    width: 300px;
+}
+
+.suggestion-thread-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: paint(smooth-corners);
+    --corner-radius: 16px;
+    --painter-background-color: #ffffff;
+    --painter-border-color: #E6E6E6;
+    --painter-border-width: 1px;
+    --corner-smoothing-factor: 0.3;
+    pointer-events: auto;
+    box-sizing: border-box;
+}
+
+#comment-sidebar .suggestion-thread-wrapper {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 0 0 15px 0;
+    filter: none;
+    box-shadow: none;
+    border: none;
+    padding: 16px;
+    --corner-radius: 16px;
+    --corner-smoothing-factor: 0.3;
+}
+
+.suggestion-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    width: 100%;
+}
+
+.suggestion-thread-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    min-height: 24px;
+    position: relative;
+}
+
+.suggestion-author-time-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.suggestion-author-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #f0f0f0;
+    flex-shrink: 0;
+}
+
+.suggestion-author-details {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.suggestion-author-name {
+    font-weight: 600;
+    color: var(--comment-author-color, #333);
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.suggestion-timestamp {
+    font-size: 12px;
+    color: var(--comment-timestamp-color, #888);
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.suggestion-actions-hover-menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s ease-out, visibility 0s linear 0.15s;
+    position: absolute;
+    top: -2px;
+    right: 0;
+    height: 28px;
+    padding: 0 0px 0 8px;
+    z-index: 1;
+}
+
+.suggestion-actions-hover-menu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ffffff;
+    border-radius: 14px;
+    mask-image: linear-gradient(to right, transparent, black 20px);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 20px);
+    z-index: -1;
+}
+
+.suggestion-thread-wrapper:hover .suggestion-actions-hover-menu,
+.suggestion-panel:hover .suggestion-actions-hover-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.suggestion-action-button {
+    background-color: transparent;
+    border: none;
+    border-radius: var(--comment-action-button-hover-radius, 6px);
+    width: calc(var(--comment-action-button-size, 20px) + 4px);
+    height: calc(var(--comment-action-button-size, 20px) + 4px);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, filter 0.15s ease;
+}
+
+.suggestion-action-button img {
+    width: var(--comment-action-button-icon-size, 15px);
+    height: var(--comment-action-button-icon-size, 15px);
+    filter: brightness(0) opacity(0.5);
+}
+
+.suggestion-action-button:hover {
+    background-color: #F2F2F2;
+}
+.suggestion-action-button:hover img {
+    filter: brightness(0) opacity(0.8);
+}
+
+.suggestion-changes-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: calc(24px + 8px);
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.suggestion-changes-content::before {
+    display: none;
+}
+
+.suggestion-change-group {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.suggestion-change-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--secondary-text-color, #777);
+    flex-shrink: 0;
+}
+
+.suggestion-change-text {
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.suggestion-deleted-text {
+    color: var(--primary-text-color, #333);
+    text-decoration: line-through;
+    text-decoration-color: #d9534f;
+    background-color: transparent;
+}
+
+.suggestion-added-text {
+    color: var(--primary-text-color, #333);
+    background-color: transparent;
+}
+
+.suggestion-reactions-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.suggestion-reactions-area:empty {
+    display: none;
+}
+
+.suggestion-replies-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--comment-group-inter-block-gap, 8px);
+    margin-top: 8px;
+    padding-left: calc(24px + 8px);
+    position: relative;
+}
+
+.suggestion-reply {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.suggestion-reply-avatar-container {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.suggestion-reply-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #f0f0f0;
+}
+
+.suggestion-reply-content-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 24px;
+}
+
+.suggestion-reply-header {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.suggestion-reply-author {
+    font-weight: 600;
+    color: var(--comment-author-color, #333);
+    font-size: 13px;
+}
+
+.suggestion-reply-timestamp {
+    font-size: 11px;
+    color: var(--comment-timestamp-color, #888);
+}
+
+.suggestion-reply-text {
+    font-size: 14px;
+    color: var(--primary-text-color, #333);
+    line-height: 1.45;
+}
+
+.suggestion-reply-input-panel-wrapper {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.suggestion-thread-wrapper > .suggestion-reply-input-panel-wrapper {
+    padding-left: 0;
+}
+
+
+.suggestion-reply-input-content-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 24px;
+}
+
+.suggestion-textarea-wrapper {
+    display: flex;
+    align-items: center;
+    background: none;
+    width: auto;
+    flex-grow: 1;
+    min-height: 24px;
+    box-sizing: border-box;
+    position: relative;
+    border-width: 0;
+    border-radius: 0;
+}
+.suggestion-textarea-wrapper.textarea-focused {
+    --painter-border-color: var(--comment-reply-input-border-focus, #3A3A3A);
+    --painter-background-color: var(--menu-bg-color, #FFFFFF);
+}
+.suggestion-textarea-wrapper.textarea-multiline {
+    min-height: auto;
+}
+
+.suggestion-textarea {
+    width: 100%;
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.8em;
+    color: var(--primary-text-color);
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    min-height: calc(1.4em + 2px);
+    max-height: calc(1.4em * 6);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+.suggestion-textarea::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1;
+}
+
+.suggestion-send-button {
+    display: none;
+}
+
+.text-context-menu-button[data-action="suggestEdit"].active {
+    background-color: transparent !important;
+    color: #2291FF;
+}
+
+.editor-block.suggested-new-block-format[data-block-type="li"] > span.list-marker,
+.editor-block.suggested-new-block-format[data-block-type="todo"] > span.block-checkbox {
+    outline: 2px solid var(--suggestion-added-color, #5cb85c);
+    outline-offset: 2px;
+    border-radius: 3px;
+}

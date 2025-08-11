@@ -1,0 +1,105 @@
+.link-hover-menu {
+    position: absolute;
+    z-index: 1075;
+    padding: 8px 10px;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    min-width: 330px;
+    
+    background: paint(smooth-corners);
+    --corner-radius: 16px;
+    --painter-background-color: var(--menu-bg-color, #ffffff);
+    --painter-border-color: #e6e6e6;
+    --painter-border-width: 1px;
+    --corner-smoothing-factor: 0.6;
+    filter: drop-shadow(0 4px 12px var(--menu-shadow-color));
+}
+.link-hover-part {
+    display: flex;
+    align-items: center;
+}
+.link-hover-left {
+    flex-shrink: 0;
+}
+.link-hover-center {
+    flex-grow: 1;
+    min-width: 150px;
+    max-width: 450px;
+    overflow: hidden;
+}
+.link-hover-right {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.link-hover-icon {
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: --painter-background-color 0.1s ease-out;
+    flex-shrink: 0;
+
+    background: paint(smooth-corners);
+    --corner-radius: 8px;
+    --painter-background-color: transparent;
+    --painter-border-color: transparent;
+    --painter-border-width: 0px;
+    --corner-smoothing-factor: 0.6;
+}
+.link-hover-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    opacity: 0.6;
+    filter: grayscale(60%);
+    transition: opacity 0.1s ease-out, filter 0.1s ease-out;
+}
+.link-hover-icon:not(.link-hover-action-open):hover img {
+    opacity: 1;
+    filter: none;
+}
+.link-hover-icon.link-hover-action-copy:hover,
+.link-hover-icon.link-hover-action-unlink:hover,
+.link-hover-icon.link-hover-action-edit:hover {
+    --painter-background-color: rgba(230, 230, 230, 0.5);
+}
+.link-hover-action-open {
+    cursor: pointer;
+}
+.link-hover-action-open .link-hover-icon {
+    width: 28px;
+    height: 28px;
+    background: none;
+}
+.link-hover-action-open .link-hover-icon img {
+    opacity: 0.6;
+    filter: grayscale(60%);
+}
+.link-hover-action-open:hover .link-hover-icon img {
+    opacity: 0.6;
+    filter: grayscale(60%);
+}
+.link-hover-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--primary-text-color, #333);
+    cursor: pointer;
+    border-bottom: none;
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 500;
+    display: block;
+}
+.link-hover-text:hover {
+    opacity: 0.8;
+}
